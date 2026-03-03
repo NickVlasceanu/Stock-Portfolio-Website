@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="My Personal Portfolio Dashboard">
+    <title>Portfolio Tracker - My Portfolio</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="dashboard.css" rel="stylesheet">
+  </head>
+
+  <body>
+    <nav class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0">
+      <a class="navbar-brand col-sm-3 col-md-2 mr-0" href="index.html">Portfolio Tracker</a>
+      <ul class="navbar-nav px-3 ml-auto">
+        <li class="nav-item text-nowrap">
+          <a class="nav-link" href="#">Nick's Portfolio</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="row">
+        <nav class="col-md-2 d-none d-md-block bg-light sidebar">
+          <div class="sidebar-sticky">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">
+                  <span data-feather="home"></span>
+                  Overview
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="sp500.html">
+                  <span data-feather="bar-chart-2"></span>
+                  S&amp;P 500
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="portfolio.html">
+                  <span data-feather="trending-up"></span>
+                  My Portfolio <span class="sr-only">(current)</span>
+                </a>
+              </li>
+            </ul>
+
+            <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+              <span>Time Period</span>
+            </h6>
+            <ul class="nav flex-column mb-2">
+              <li class="nav-item">
+                <a class="nav-link" href="#">
+                  <span data-feather="calendar"></span>
+                  2025 &ndash; 2026
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">
+                  <span data-feather="info"></span>
+                  Benchmark: S&amp;P 500
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <main role="main" class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4">
+          <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
+            <h1 class="h2">My Portfolio</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+              <div class="btn-group mr-2">
+                <a href="index.html" class="btn btn-sm btn-outline-secondary">Overview</a>
+                <a href="sp500.html" class="btn btn-sm btn-outline-secondary">S&amp;P 500</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Stats Cards -->
+          <div class="row mb-4">
+            <div class="col-sm-6 col-lg-3 mb-3">
+              <div class="card text-center h-100 border-success">
+                <div class="card-body">
+                  <h6 class="card-title text-muted text-uppercase" style="font-size:.75rem; letter-spacing:.05em;">Total Return</h6>
+                  <h2 class="text-success font-weight-bold">+25.65%</h2>
+                  <p class="card-text text-muted small">Apr 2025 &ndash; Mar 2026</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 mb-3">
+              <div class="card text-center h-100 border-success">
+                <div class="card-body">
+                  <h6 class="card-title text-muted text-uppercase" style="font-size:.75rem; letter-spacing:.05em;">Highest Mover</h6>
+                  <h2 class="text-success font-weight-bold">+3.20%</h2>
+                  <p class="card-text text-muted small">May 2025</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 mb-3">
+              <div class="card text-center h-100 border-warning">
+                <div class="card-body">
+                  <h6 class="card-title text-muted text-uppercase" style="font-size:.75rem; letter-spacing:.05em;">Lowest Mover</h6>
+                  <h2 class="text-warning font-weight-bold">+0.20%</h2>
+                  <p class="card-text text-muted small">Dec 2025</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3 mb-3">
+              <div class="card text-center h-100 border-secondary">
+                <div class="card-body">
+                  <h6 class="card-title text-muted text-uppercase" style="font-size:.75rem; letter-spacing:.05em;">Portfolio Value</h6>
+                  <h2 class="text-secondary font-weight-bold">$12,565</h2>
+                  <p class="card-text text-muted small">From $10,000 invested</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portfolio Growth Chart -->
+          <h4 class="mb-1">Portfolio Growth: $10,000 Invested</h4>
+          <p class="text-muted small mb-2">Hypothetical growth of $10,000 invested at the start of April 2025.</p>
+          <canvas class="my-3" id="portfolioChart" width="900" height="360"></canvas>
+
+          <!-- Monthly Performance Table -->
+          <h4 class="mt-4">Monthly Performance</h4>
+          <div class="table-responsive">
+            <table class="table table-striped table-sm">
+              <thead class="thead-dark">
+                <tr>
+                  <th>Month</th>
+                  <th>Monthly Return</th>
+                  <th>Portfolio Value</th>
+                  <th>Gain / Loss</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Start (Apr 2025)</td>
+                  <td>&mdash;</td>
+                  <td>$10,000</td>
+                  <td>&mdash;</td>
+                </tr>
+                <tr>
+                  <td>May 2025</td>
+                  <td class="text-success font-weight-bold">+3.20%</td>
+                  <td>$10,320</td>
+                  <td class="text-success">+$320</td>
+                </tr>
+                <tr>
+                  <td>Jun 2025</td>
+                  <td class="text-success font-weight-bold">+2.10%</td>
+                  <td>$10,530</td>
+                  <td class="text-success">+$210</td>
+                </tr>
+                <tr>
+                  <td>Jul 2025</td>
+                  <td class="text-success font-weight-bold">+1.46%</td>
+                  <td>$10,686</td>
+                  <td class="text-success">+$156</td>
+                </tr>
+                <tr>
+                  <td>Aug 2025</td>
+                  <td class="text-success font-weight-bold">+2.19%</td>
+                  <td>$10,450</td>
+                  <td class="text-danger">-$236</td>
+                </tr>
+                <tr>
+                  <td>Sep 2025</td>
+                  <td class="text-success font-weight-bold">+3.15%</td>
+                  <td>$10,780</td>
+                  <td class="text-success">+$330</td>
+                </tr>
+                <tr>
+                  <td>Oct 2025</td>
+                  <td class="text-success font-weight-bold">+1.53%</td>
+                  <td>$10,945</td>
+                  <td class="text-success">+$165</td>
+                </tr>
+                <tr>
+                  <td>Nov 2025</td>
+                  <td class="text-success font-weight-bold">+0.44%</td>
+                  <td>$10,990</td>
+                  <td class="text-success">+$45</td>
+                </tr>
+                <tr>
+                  <td>Dec 2025</td>
+                  <td class="text-success font-weight-bold">+0.20%</td>
+                  <td>$11,012</td>
+                  <td class="text-success">+$22</td>
+                </tr>
+                <tr>
+                  <td>Jan 2026</td>
+                  <td class="text-success font-weight-bold">+2.08%</td>
+                  <td>$11,245</td>
+                  <td class="text-success">+$233</td>
+                </tr>
+                <tr>
+                  <td>Feb 2026</td>
+                  <td class="text-success font-weight-bold">+0.81%</td>
+                  <td>$11,335</td>
+                  <td class="text-success">+$90</td>
+                </tr>
+                <tr class="font-weight-bold table-dark">
+                  <td>Total (May&ndash;Feb)</td>
+                  <td class="text-success">+13.35%</td>
+                  <td>$11,335</td>
+                  <td class="text-success">+$1,335</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
+
+    <script src="https://unpkg.com/feather-icons/dist/feather.min.js"></script>
+    <script>feather.replace()</script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.1/Chart.min.js"></script>
+    <script>
+      var ctx = document.getElementById("portfolioChart");
+      var portfolioChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Apr 2025', 'May 2025', 'Jun 2025', 'Jul 2025', 'Aug 2025', 'Sep 2025', 'Oct 2025', 'Nov 2025', 'Dec 2025', 'Jan 2026', 'Feb 2026', 'Mar 2026'],
+          datasets: [{
+            label: "My Portfolio",
+            data: [10000, 10320, 10530, 10686, 10450, 10780, 10945, 10990, 11012, 11245, 11335, 12565],
+            lineTension: 0.3,
+            backgroundColor: 'rgba(40, 167, 69, 0.1)',
+            borderColor: '#28a745',
+            borderWidth: 4,
+            pointBackgroundColor: '#28a745',
+            pointRadius: 5,
+            fill: true
+          }]
+        },
+        options: {
+          scales: {
+            yAxes: [{
+              ticks: {
+                beginAtZero: false,
+                callback: function(value) { return '$' + value.toLocaleString(); }
+              }
+            }]
+          },
+          legend: {
+            display: true,
+            position: 'top'
+          },
+          tooltips: {
+            callbacks: {
+              label: function(tooltipItem) {
+                return 'Value: $' + tooltipItem.yLabel.toLocaleString();
+              }
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
